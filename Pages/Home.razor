@@ -26,6 +26,15 @@
                      id="@descriptor.TileId"
                      DisableFullscreen
                      DisableMaximize>
+                @if (_inEditMode)
+                {
+                    <div class="tile-actions">
+                        <button class="material-icons"
+                                @onclick="() => RemoveTile(descriptor)">
+                            delete
+                        </button>
+                    </div>
+                }
                 <DynamicComponent Type="GetComponentType(descriptor)" />
             </IgbTile>
         }
@@ -56,5 +65,10 @@
     private void AddEmoji()
     {
         _tileDescriptors.Add(new() { ComponentId = "Emoji" });
+    }
+
+    private void RemoveTile(TileDescriptor descriptor)
+    {
+        _tileDescriptors.Remove(descriptor);
     }
 }

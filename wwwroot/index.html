@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" />
     <link rel="stylesheet" href="css/app.css" />
     <link href="BlazorApp1.styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block" />
     <script type="importmap"></script>
 </head>
 
@@ -28,6 +29,16 @@
         <span class="dismiss">🗙</span>
     </div>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script>
+        document.addEventListener("pointerdown", e => {
+            // タイル内の削除ボタンがクリックされた場合は...
+            if (e.target.matches(".tile-actions *"))
+                // イベントがタイルマネージャーに伝播するのを阻止する
+                e.stopPropagation();
+        },
+            // キャプチャリングフェーズで処理するため、第三引数に true を指定する
+            true);
+    </script>
 </body>
 
 </html>
