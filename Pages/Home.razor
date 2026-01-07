@@ -1,4 +1,6 @@
 @page "/"
+@using System.Text.Json
+@inject IJSRuntime JSRuntime
 
 <main>
     <div class="actions">
@@ -16,7 +18,8 @@
         }
     </div>
 
-    <IgbTileManager ColumnCount="6"
+    <IgbTileManager @ref="_tileManager"
+                    ColumnCount="6"
                     MinColumnWidth="100px"
                     DragMode="@(_inEditMode? TileManagerDragMode.Tile: TileManagerDragMode.None)"
                     ResizeMode="@(_inEditMode ? TileManagerResizeMode.Always : TileManagerResizeMode.None)">
@@ -43,6 +46,8 @@
 
 @code
 {
+    private IgbTileManager? _tileManager;
+
     private bool _inEditMode = false;
 
     private List<TileDescriptor> _tileDescriptors = [];
