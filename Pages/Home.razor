@@ -2,16 +2,24 @@
 
 <main>
     <div class="actions">
-        <IgbButton @onclick="AddCounter">
-            カウンターを追加
+        <IgbButton @onclick="() => _inEditMode = !_inEditMode">
+            @(_inEditMode ? "編集終了" : "編集開始")
         </IgbButton>
-        <IgbButton @onclick="AddEmoji">
-            絵文字を追加
-        </IgbButton>
+        @if (_inEditMode)
+        {
+            <IgbButton @onclick="AddCounter">
+                カウンターを追加
+            </IgbButton>
+            <IgbButton @onclick="AddEmoji">
+                絵文字を追加
+            </IgbButton>
+        }
     </div>
 
     <IgbTileManager ColumnCount="6"
-                    MinColumnWidth="100px">
+                    MinColumnWidth="100px"
+                    DragMode="@(_inEditMode? TileManagerDragMode.Tile: TileManagerDragMode.None)"
+                    ResizeMode="@(_inEditMode ? TileManagerResizeMode.Always : TileManagerResizeMode.None)">
         @foreach (var descriptor in _tileDescriptors)
         {
             <IgbTile @key="descriptor.TileId"
@@ -26,6 +34,8 @@
 
 @code
 {
+    private bool _inEditMode = false;
+
     private List<TileDescriptor> _tileDescriptors = [];
 
     private Type GetComponentType(TileDescriptor descriptor)
