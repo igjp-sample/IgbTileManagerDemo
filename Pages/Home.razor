@@ -54,6 +54,33 @@
 
     private List<TileDescriptor> _tileDescriptors = [];
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // 初回レンダリングであること、かつタイルマネージャー参照が取得できていることを確認
+        if (firstRender && _tileManager is not null)
+        {
+            // タイルマネージャーの初期化完了を待機
+            await _tileManager.EnsureReady();
+
+            // ローカルストレージからタイル情報とレイアウト情報を取得
+            var tileDescriptorsJson = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "tileDescriptors");
+            var tileLayoutJson = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "tileLayout");
+
+            // いずれの情報も存在する場合に復元を実行
+            if (!string.IsNullOrEmpty(tileDescriptorsJson) && !string.IsNullOrEmpty(tileLayoutJson))
+            {
+                // "追加されているタイルの情報" を復元
+                _tileDescriptors = JsonSerializer.Deserialize<List<TileDescriptor>>(tileDescriptorsJson) ?? [];
+
+                // 再描画を起動し、各タイル (IgbTile コンポーネント) を生成
+                StateHasChanged();
+
+                // "各タイルのサイズと配置情報" を復元
+                await _tileManager.LoadLayoutAsync(tileLayoutJson);
+            }
+        }
+    }
+
     private Type GetComponentType(TileDescriptor descriptor)
     {
         return descriptor.ComponentId switch
