@@ -22,7 +22,9 @@
                     ColumnCount="6"
                     MinColumnWidth="100px"
                     DragMode="@(_inEditMode? TileManagerDragMode.Tile: TileManagerDragMode.None)"
-                    ResizeMode="@(_inEditMode ? TileManagerResizeMode.Always : TileManagerResizeMode.None)">
+                    ResizeMode="@(_inEditMode ? TileManagerResizeMode.Always : TileManagerResizeMode.None)"
+                    TileDragEnd="SaveLayoutAsync"
+                    TileResizeEnd="SaveLayoutAsync">
         @foreach (var descriptor in _tileDescriptors)
         {
             <IgbTile @key="descriptor.TileId"
@@ -62,18 +64,36 @@
         };
     }
 
-    private void AddCounter()
+    private async Task AddCounter()
     {
         _tileDescriptors.Add(new() { ComponentId = "Counter" });
+        await SaveLayoutAsync();
     }
 
-    private void AddEmoji()
+    private async Task AddEmoji()
     {
         _tileDescriptors.Add(new() { ComponentId = "Emoji" });
+        await SaveLayoutAsync();
     }
 
-    private void RemoveTile(TileDescriptor descriptor)
+    private async Task RemoveTile(TileDescriptor descriptor)
     {
         _tileDescriptors.Remove(descriptor);
+        await SaveLayoutAsync();
+    }
+
+    private async Task SaveLayoutAsync()
+    {
+        if (_tileManager is null) return;
+
+        // "追加されているタイルの情報" を JSON 文字列に変換、
+        var tileDescriptorsJson = JsonSerializer.Serialize(_tileDescriptors);
+        // ローカルストレージに保存
+        await JSRuntime.InvokeVoidAsync("localStorage.setItem", "tileDescriptors", tileDescriptorsJson);
+
+        // "各タイルのサイズと配置情報" (文字列) を取得、
+        var tileLayoutJson = await _tileManager.SaveLayoutAsync();
+        // ローカルストレージに保存
+        await JSRuntime.InvokeVoidAsync("localStorage.setItem", "tileLayout", tileLayoutJson);
     }
 }
