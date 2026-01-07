@@ -11,3 +11,28 @@
         <p>Tile 3</p>
     </IgbTile>
 </IgbTileManager>
+
+@code
+{
+    private List<TileDescriptor> _tileDescriptors = [];
+
+    private Type GetComponentType(TileDescriptor descriptor)
+    {
+        return descriptor.ComponentId switch
+        {
+            "Counter" => typeof(Counter),
+            "Emoji" => typeof(Emoji),
+            _ => throw new InvalidOperationException("Unknown component type")
+        };
+    }
+
+    private void AddCounter()
+    {
+        _tileDescriptors.Add(new() { ComponentId = "Counter" });
+    }
+
+    private void AddEmoji()
+    {
+        _tileDescriptors.Add(new() { ComponentId = "Emoji" });
+    }
+}
