@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlazorApp1</title>
+    <base href="/IgbTileManagerDemo/" />
+    <link href="_framework/dotnet.hkq981hmjt.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-P9VwlvP4IdWbku80tQUANAjEvSYiXTRgFCDZOAIc4BU=" />
+    <link rel="stylesheet" href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link href="BlazorApp1.styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.66stpp682q.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.hkq981hmjt.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.id0nazqpuh.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.0j6ezsi0n0.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.66stpp682q.js": "sha256-3lCWrko3zwspV40aQhs2S/IMkRSarnHRKIdkHhuXIBA=",
+    "./_framework/blazor.webassembly.js": "sha256-3lCWrko3zwspV40aQhs2S/IMkRSarnHRKIdkHhuXIBA=",
+    "./_framework/dotnet.hkq981hmjt.js": "sha256-P9VwlvP4IdWbku80tQUANAjEvSYiXTRgFCDZOAIc4BU=",
+    "./_framework/dotnet.js": "sha256-P9VwlvP4IdWbku80tQUANAjEvSYiXTRgFCDZOAIc4BU=",
+    "./_framework/dotnet.native.id0nazqpuh.js": "sha256-pvdi8t8RXMIFSJTtVVXv4Y/wSYiGZEQMR1ImtI8t92k=",
+    "./_framework/dotnet.native.js": "sha256-pvdi8t8RXMIFSJTtVVXv4Y/wSYiGZEQMR1ImtI8t92k=",
+    "./_framework/dotnet.runtime.0j6ezsi0n0.js": "sha256-jCsbbdXoVd1zzGc0fQT2sz4mKuv0ANdurPVGo5Sc2jg=",
+    "./_framework/dotnet.runtime.js": "sha256-jCsbbdXoVd1zzGc0fQT2sz4mKuv0ANdurPVGo5Sc2jg="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="_framework/blazor.webassembly.66stpp682q.js" autostart="false"></script>
+    <script>
+        document.addEventListener("pointerdown", e => {
+            // タイル内の削除ボタンがクリックされた場合は...
+            if (e.target.matches(".tile-actions *"))
+                // イベントがタイルマネージャーに伝播するのを阻止する
+                e.stopPropagation();
+        },
+            // キャプチャリングフェーズで処理するため、第三引数に true を指定する
+            true);
+    </script>
+    <script src="brotliloader.min.js" type="module"></script>
+</body>
+
+</html>
